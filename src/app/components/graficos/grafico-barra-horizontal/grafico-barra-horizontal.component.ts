@@ -45,13 +45,12 @@ export class GraficoBarraHorizontalComponent implements OnDestroy {
   //   de categoría son largas y no caben en el eje X sin rotarlas.
   //
   // PREPARACIÓN DE DATOS:
-  //   Igual que en el gráfico de territorios: Map<tipo, conteo> + ordenación
-  //   de mayor a menor para que la barra más larga quede arriba.
+  //   Un Map<tipo, conteo> agrupa los restaurantes por tipo y el resultado
+  //   se ordena de mayor a menor para que la barra más larga quede arriba.
   //
-  // ESCALAS CON EJES INVERTIDOS respecto a las barras verticales:
-  //   · scales.x → ahora es el eje de valores (beginAtZero: true, stepSize: 1)
-  //   · scales.y → ahora es el eje de categorías (sin cuadrícula)
-  //   En barras verticales era al revés (x = categorías, y = valores).
+  // ESCALAS:
+  //   · scales.x → eje de valores (beginAtZero: true, stepSize: 1)
+  //   · scales.y → eje de categorías, sin cuadrícula.
   //
   // borderRadius: 6 → redondea el extremo derecho de cada barra.
   //   En modo horizontal, borderSkipped no es necesario porque el redondeo

@@ -35,11 +35,10 @@ import { GraficoDonutComponent } from './grafico-donut/grafico-donut.component';
 export class GraficosComponent {
 
   // *************************************************************************
-  // INPUT CON SEÑAL (Angular 17+)
+  // INPUT CON SEÑAL
   //
   // input<T>() es la forma moderna de recibir datos del componente padre.
-  // El componente padre (home.page.html) lo usa así:
-  //   <app-graficos [restaurantes]="restaurantesFiltrados()">
+  // Recibe la lista de restaurantes que se mostrará en las gráficas.
   // *************************************************************************
   restaurantes = input<Restaurante[]>([]);
 }

@@ -46,7 +46,8 @@ export class GraficoDonutComponent implements OnDestroy {
   // PREPARACIÓN DE DATOS:
   //   1. Contamos restaurantes por localidad con un Map.
   //   2. Convertimos a array, ordenamos de mayor a menor y tomamos los 10 primeros.
-  //   3. Asignamos un color distinto a cada localidad usando CHART_PALETTE[i % 10].
+  //   3. Asignamos un color distinto a cada localidad recorriendo la paleta
+  //      cuando hay más localidades que colores disponibles CHART_PALETTE[i % 10].
   //
   // TOOLTIP CON PORCENTAJE:
   //   Calculamos el total sumando todos los valores del dataset y dividimos
