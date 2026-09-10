@@ -13,9 +13,7 @@
       <ion-col size="12" size-lg="7">
         <ion-card class="chart-card">
           <ion-card-content>
-            <div class="chart-wrapper chart-bar">
-              <canvas #canvasTerritorios></canvas>
-            </div>
+            <app-grafico-barra-vertical [restaurantes]="restaurantes()"></app-grafico-barra-vertical>
           </ion-card-content>
         </ion-card>
       </ion-col>
@@ -24,9 +22,7 @@
       <ion-col size="12" size-lg="5">
         <ion-card class="chart-card">
           <ion-card-content>
-            <div class="chart-wrapper chart-line">
-              <canvas #canvasLinea></canvas>
-            </div>
+            <app-grafico-linea [restaurantes]="restaurantes()"></app-grafico-linea>
           </ion-card-content>
         </ion-card>
       </ion-col>
@@ -35,9 +31,7 @@
       <ion-col size="12" size-lg="5">
         <ion-card class="chart-card">
           <ion-card-content>
-            <div class="chart-wrapper chart-horizontal">
-              <canvas #canvasTipos></canvas>
-            </div>
+            <app-grafico-barra-horizontal [restaurantes]="restaurantes()"></app-grafico-barra-horizontal>
           </ion-card-content>
         </ion-card>
       </ion-col>
@@ -46,9 +40,7 @@
       <ion-col size="12" size-lg="7">
         <ion-card class="chart-card">
           <ion-card-content>
-            <div class="chart-wrapper chart-donut-full">
-              <canvas #canvasLocalidades></canvas>
-            </div>
+            <app-grafico-donut [restaurantes]="restaurantes()"></app-grafico-donut>
           </ion-card-content>
         </ion-card>
       </ion-col>

@@ -48,9 +48,9 @@
     <ion-item lines="none" color="light" style="border-radius: 8px;">
       <ion-icon slot="start" name="information-circle-outline" color="primary"></ion-icon>
       <ion-label class="ion-text-wrap">
-        Pulsa <strong>Cargar</strong> para ver los restaurantes,
-        <strong>Actualizar</strong> para subir datos nuevos al servidor,
-        o <strong>Exportar</strong> para guardar los datos en tu dispositivo.
+        Usa <ion-icon name="restaurant-outline"></ion-icon> <strong>Cargar</strong> para ver los datos,
+        , <ion-icon name="cloud-upload-outline"></ion-icon> <strong>Actualizar</strong> para subir datos nuevos a Firebase.
+        o <ion-icon name="download-outline"></ion-icon> <strong>Exportar</strong> para guardar los datos en tu dispositivo.
       </ion-label>
     </ion-item>
   }
@@ -212,99 +212,98 @@
   <!-- H8: solo las columnas de datos clave; iconos de estrella/sol en lugar de números para Michelin y Repsol -->
   @if (vistaActual() === 'tabla') {
     @if (restaurantesFiltrados().length > 0) {
-  <ion-grid class="tabla-grid">
+      <ion-grid class="tabla-grid">
 
-    <!-- Cabecera -->
-    <ion-row class="tabla-header">
-      <ion-col size="2" class="col-sortable" (click)="cambiarOrden('documentName')">
-        Nombre
-        @if (sortColumna() === 'documentName') {
-          <ion-icon [name]="sortDireccion() === 'asc' ? 'arrow-up-outline' : 'arrow-down-outline'"></ion-icon>
-        }
-      </ion-col>
-      <ion-col size="1" class="col-sortable" (click)="cambiarOrden('locality')">
-        Localidad
-        @if (sortColumna() === 'locality') {
-          <ion-icon [name]="sortDireccion() === 'asc' ? 'arrow-up-outline' : 'arrow-down-outline'"></ion-icon>
-        }
-      </ion-col>
-      <ion-col size="2">Dirección</ion-col>
-      <ion-col size="1">Teléfono</ion-col>
-      <ion-col size="2" class="col-sortable" (click)="cambiarOrden('territory')">
-        Territorio
-        @if (sortColumna() === 'territory') {
-          <ion-icon [name]="sortDireccion() === 'asc' ? 'arrow-up-outline' : 'arrow-down-outline'"></ion-icon>
-        }
-      </ion-col>
-      <ion-col size="1">Web</ion-col>
-      <ion-col size="1" class="col-sortable" (click)="cambiarOrden('michelinStar')">
-        ⭐ Michelin
-        @if (sortColumna() === 'michelinStar') {
-          <ion-icon [name]="sortDireccion() === 'asc' ? 'arrow-up-outline' : 'arrow-down-outline'"></ion-icon>
-        }
-      </ion-col>
-      <ion-col size="1" class="col-sortable" (click)="cambiarOrden('repsolSun')">
-        <ion-icon name="sunny" color="danger"></ion-icon> Repsol
-        @if (sortColumna() === 'repsolSun') {
-          <ion-icon [name]="sortDireccion() === 'asc' ? 'arrow-up-outline' : 'arrow-down-outline'"></ion-icon>
-        }
-      </ion-col>
-      <ion-col size="1">Borrar</ion-col>
-    </ion-row>
+        <!-- Cabecera -->
+        <ion-row class="tabla-header">
+          <ion-col size="2" class="col-sortable" (click)="cambiarOrden('documentName')">
+            Nombre
+            @if (sortColumna() === 'documentName') {
+              <ion-icon [name]="sortDireccion() === 'asc' ? 'arrow-up-outline' : 'arrow-down-outline'"></ion-icon>
+            }
+          </ion-col>
+          <ion-col size="1" class="col-sortable" (click)="cambiarOrden('locality')">
+            Localidad
+            @if (sortColumna() === 'locality') {
+              <ion-icon [name]="sortDireccion() === 'asc' ? 'arrow-up-outline' : 'arrow-down-outline'"></ion-icon>
+            }
+          </ion-col>
+          <ion-col size="2">Dirección</ion-col>
+          <ion-col size="1">Teléfono</ion-col>
+          <ion-col size="2" class="col-sortable" (click)="cambiarOrden('territory')">
+            Territorio
+            @if (sortColumna() === 'territory') {
+              <ion-icon [name]="sortDireccion() === 'asc' ? 'arrow-up-outline' : 'arrow-down-outline'"></ion-icon>
+            }
+          </ion-col>
+          <ion-col size="1">Web</ion-col>
+          <ion-col size="1" class="col-sortable" (click)="cambiarOrden('michelinStar')">
+            ⭐ Michelin
+            @if (sortColumna() === 'michelinStar') {
+              <ion-icon [name]="sortDireccion() === 'asc' ? 'arrow-up-outline' : 'arrow-down-outline'"></ion-icon>
+            }
+          </ion-col>
+          <ion-col size="1" class="col-sortable" (click)="cambiarOrden('repsolSun')">
+            <ion-icon name="sunny" color="danger"></ion-icon> Repsol
+            @if (sortColumna() === 'repsolSun') {
+              <ion-icon [name]="sortDireccion() === 'asc' ? 'arrow-up-outline' : 'arrow-down-outline'"></ion-icon>
+            }
+          </ion-col>
+          <ion-col size="1">Borrar</ion-col>
+        </ion-row>
 
-    <!-- Filas -->
-    @for (r of restaurantesFiltrados(); track r.documentName) {
-      <ion-row class="tabla-fila">
-        <ion-col size="2" class="col-nombre">{{ r.documentName }}</ion-col>
-        <ion-col size="1">{{ r.locality }}</ion-col>
-        <ion-col size="2" class="col-direccion">{{ r.address }}</ion-col>
-        <ion-col size="1" class="col-phone">{{ r.phone }}</ion-col>
-        <ion-col size="2">{{ r.territory }}</ion-col>
-        <ion-col size="1" class="center">
-          @if (r.web) {
-            <a [href]="r.web" target="_blank" [title]="r.web" class="web-link">
-              <ion-icon name="globe-outline"></ion-icon>
-            </a>
-          }
-        </ion-col>
-        <ion-col size="1" class="center">
-          @for (_ of estrellasMichelin(r); track $index) {
-            <ion-icon name="star" color="warning"></ion-icon>
-          }
-        </ion-col>
-        <ion-col size="1" class="center">
-          @for (_ of repsolSoles(r); track $index) {
-            <ion-icon name="sunny" color="danger"></ion-icon>
-          }
-        </ion-col>
-        <!-- H3: borrarRestaurante() pide confirmación (alert) y ofrece Deshacer (toast 6s) → dos oportunidades de rectificar -->
-        <!-- H5: la acción destructiva requiere dos pasos obligatorios antes de ejecutarse en Firebase -->
-        <ion-col size="1" class="center">
-          <ion-button fill="clear" color="danger" size="small" (click)="borrarRestaurante(r)">
-            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
-          </ion-button>
-        </ion-col>
-      </ion-row>
-    }
-
-  </ion-grid>
-} @else {
-    @if (hayDatos()) {
-      <!-- H9: indica QUÉ pasó ("sin coincidencias") y ofrece la SOLUCIÓN directa con un enlace clicable -->
-      <!-- H8: visible solo cuando hayDatos() pero restaurantesFiltrados() está vacío → no aparece en el estado inicial -->
-      <ion-item lines="none" color="warning" style="margin-top: 16px; border-radius: 8px;">
-        <ion-icon slot="start" name="warning-outline"></ion-icon>
-        <ion-label class="ion-text-wrap">
-          Ningún restaurante coincide con los filtros.
-          <strong style="cursor: pointer; text-decoration: underline;"
-            (click)="limpiarTodosFiltros()">
-            Limpiar filtros
-          </strong>
-        </ion-label>
-      </ion-item>
+        <!-- Filas -->
+        @for (r of restaurantesFiltrados(); track r.documentName) {
+          <ion-row class="tabla-fila">
+            <ion-col size="2" class="col-nombre">{{ r.documentName }}</ion-col>
+            <ion-col size="1">{{ r.locality }}</ion-col>
+            <ion-col size="2" class="col-direccion">{{ r.address }}</ion-col>
+            <ion-col size="1" class="col-phone">{{ r.phone }}</ion-col>
+            <ion-col size="2">{{ r.territory }}</ion-col>
+            <ion-col size="1" class="center">
+              @if (r.web) {
+                <a [href]="r.web" target="_blank" [title]="r.web" class="web-link">
+                  <ion-icon name="globe-outline"></ion-icon>
+                </a>
+              }
+            </ion-col>
+            <ion-col size="1" class="center">
+              @for (_ of estrellasMichelin(r); track $index) {
+                <ion-icon name="star" color="warning"></ion-icon>
+              }
+            </ion-col>
+            <ion-col size="1" class="center">
+              @for (_ of repsolSoles(r); track $index) {
+                <ion-icon name="sunny" color="danger"></ion-icon>
+              }
+            </ion-col>
+            <!-- H3: borrarRestaurante() pide confirmación (alert) y ofrece Deshacer (toast 6s) → dos oportunidades de rectificar -->
+            <!-- H5: la acción destructiva requiere dos pasos obligatorios antes de ejecutarse en Firebase -->
+            <ion-col size="1" class="center">
+              <ion-button fill="clear" color="danger" size="small" (click)="borrarRestaurante(r)">
+                <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        }
+      </ion-grid>
+    } @else {
+      @if (hayDatos()) {
+        <!-- H9: indica QUÉ pasó ("sin coincidencias") y ofrece la SOLUCIÓN directa con un enlace clicable -->
+        <!-- H8: visible solo cuando hayDatos() pero restaurantesFiltrados() está vacío → no aparece en el estado inicial -->
+        <ion-item lines="none" color="warning" style="margin-top: 16px; border-radius: 8px;">
+          <ion-icon slot="start" name="warning-outline"></ion-icon>
+          <ion-label class="ion-text-wrap">
+            Ningún restaurante coincide con los filtros.
+            <strong style="cursor: pointer; text-decoration: underline;"
+              (click)="limpiarTodosFiltros()">
+              Limpiar filtros
+            </strong>
+          </ion-label>
+        </ion-item>
+      }
     }
   }
-}
 
   @if (vistaActual() === 'graficos') {
     <app-graficos [restaurantes]="restaurantesFiltrados()"></app-graficos>
